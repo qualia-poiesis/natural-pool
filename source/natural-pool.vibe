@@ -1,0 +1,180 @@
+// Natural pool: swimming basin and planted regeneration zone. Water lifecycle with the reed bed.
+requires [capability("capability.invoke")];
+
+let m_ln = capability.invoke("hypermedia.manifold.loft", {sections:[[[-2.4500,-0.0800,-1.4500],[2.4500,-0.0800,-1.4500],[2.4500,-0.0800,1.4500],[-2.4500,-0.0800,1.4500]],[[-2.4500,0.2000,-1.4500],[2.4500,0.2000,-1.4500],[2.4500,0.2000,1.4500],[-2.4500,0.2000,1.4500]]],interpolation:"linear",caps:true});
+let m_wt = capability.invoke("hypermedia.manifold.loft", {sections:[[[-2.2000,0.0400,-1.2000],[1.3500,0.0400,-1.2000],[1.3500,0.0400,1.2000],[-2.2000,0.0400,1.2000]],[[-2.2000,0.2200,-1.2000],[1.3500,0.2200,-1.2000],[1.3500,0.2200,1.2000],[-2.2000,0.2200,1.2000]]],interpolation:"linear",caps:true});
+let m_gv = capability.invoke("hypermedia.manifold.loft", {sections:[[[1.1500,0.0600,-1.1800],[2.3000,0.0600,-1.1800],[2.3000,0.0600,1.1800],[1.1500,0.0600,1.1800]],[[1.1500,0.4000,-1.1800],[2.3000,0.4000,-1.1800],[2.3000,0.4000,1.1800],[1.1500,0.4000,1.1800]]],interpolation:"linear",caps:true});
+let m_dn = capability.invoke("hypermedia.manifold.loft", {sections:[[[-2.5500,0.1600,-1.5800],[2.5500,0.1600,-1.5800],[2.5500,0.1600,-1.3200],[-2.5500,0.1600,-1.3200]],[[-2.5500,0.2800,-1.5800],[2.5500,0.2800,-1.5800],[2.5500,0.2800,-1.3200],[-2.5500,0.2800,-1.3200]]],interpolation:"linear",caps:true});
+let m_dp = capability.invoke("hypermedia.manifold.loft", {sections:[[[-2.5500,0.1600,1.3200],[2.5500,0.1600,1.3200],[2.5500,0.1600,1.5800],[-2.5500,0.1600,1.5800]],[[-2.5500,0.2800,1.3200],[2.5500,0.2800,1.3200],[2.5500,0.2800,1.5800],[-2.5500,0.2800,1.5800]]],interpolation:"linear",caps:true});
+let m_dw = capability.invoke("hypermedia.manifold.loft", {sections:[[[-2.6200,0.1600,-1.4500],[-2.3200,0.1600,-1.4500],[-2.3200,0.1600,1.4500],[-2.6200,0.1600,1.4500]],[[-2.6200,0.2800,-1.4500],[-2.3200,0.2800,-1.4500],[-2.3200,0.2800,1.4500],[-2.6200,0.2800,1.4500]]],interpolation:"linear",caps:true});
+let m_rk = capability.invoke("hypermedia.manifold.loft", {sections:[[[-1.8250,0.4400,0.8500],[-1.8298,0.4400,0.8647],[-1.8423,0.4400,0.8738],[-1.8577,0.4400,0.8738],[-1.8702,0.4400,0.8647],[-1.8750,0.4400,0.8500],[-1.8702,0.4400,0.8353],[-1.8577,0.4400,0.8262],[-1.8423,0.4400,0.8262],[-1.8298,0.4400,0.8353]],[[-1.7545,0.4182,0.8500],[-1.7728,0.4182,0.9061],[-1.8205,0.4182,0.9408],[-1.8795,0.4182,0.9408],[-1.9272,0.4182,0.9061],[-1.9455,0.4182,0.8500],[-1.9272,0.4182,0.7939],[-1.8795,0.4182,0.7592],[-1.8205,0.4182,0.7592],[-1.7728,0.4182,0.7939]],[[-1.6780,0.3572,0.8500],[-1.7108,0.3572,0.9511],[-1.7968,0.3572,1.0136],[-1.9032,0.3572,1.0136],[-1.9892,0.3572,0.9511],[-2.0220,0.3572,0.8500],[-1.9892,0.3572,0.7489],[-1.9032,0.3572,0.6864],[-1.7968,0.3572,0.6864],[-1.7108,0.3572,0.7489]],[[-1.6355,0.2690,0.8500],[-1.6765,0.2690,0.9761],[-1.7837,0.2690,1.0540],[-1.9163,0.2690,1.0540],[-2.0235,0.2690,0.9761],[-2.0645,0.2690,0.8500],[-2.0235,0.2690,0.7239],[-1.9163,0.2690,0.6460],[-1.7837,0.2690,0.6460],[-1.6765,0.2690,0.7239]],[[-1.6355,0.1710,0.8500],[-1.6765,0.1710,0.9761],[-1.7837,0.1710,1.0540],[-1.9163,0.1710,1.0540],[-2.0235,0.1710,0.9761],[-2.0645,0.1710,0.8500],[-2.0235,0.1710,0.7239],[-1.9163,0.1710,0.6460],[-1.7837,0.1710,0.6460],[-1.6765,0.1710,0.7239]],[[-1.6780,0.0828,0.8500],[-1.7108,0.0828,0.9511],[-1.7968,0.0828,1.0136],[-1.9032,0.0828,1.0136],[-1.9892,0.0828,0.9511],[-2.0220,0.0828,0.8500],[-1.9892,0.0828,0.7489],[-1.9032,0.0828,0.6864],[-1.7968,0.0828,0.6864],[-1.7108,0.0828,0.7489]],[[-1.7545,0.0218,0.8500],[-1.7728,0.0218,0.9061],[-1.8205,0.0218,0.9408],[-1.8795,0.0218,0.9408],[-1.9272,0.0218,0.9061],[-1.9455,0.0218,0.8500],[-1.9272,0.0218,0.7939],[-1.8795,0.0218,0.7592],[-1.8205,0.0218,0.7592],[-1.7728,0.0218,0.7939]],[[-1.8250,0.0000,0.8500],[-1.8298,0.0000,0.8647],[-1.8423,0.0000,0.8738],[-1.8577,0.0000,0.8738],[-1.8702,0.0000,0.8647],[-1.8750,0.0000,0.8500],[-1.8702,0.0000,0.8353],[-1.8577,0.0000,0.8262],[-1.8423,0.0000,0.8262],[-1.8298,0.0000,0.8353]]],interpolation:"linear",caps:true});
+
+let assembly = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {title:"Natural pool",parts:[{key:"liner",mesh:m_ln,semantic_id:"made:PoolLiner#liner",color:[0.480,0.520,0.500,1.000],roughness:0.55,metallic:0.08,shading:"smooth"},{key:"water",parent:"liner",mesh:m_wt,semantic_id:"made:PoolWater#water",color:[0.220,0.420,0.580,1.000],roughness:0.22,metallic:0.05,shading:"smooth"},{key:"gravel",parent:"liner",mesh:m_gv,semantic_id:"made:RegenGravel#gravel",color:[0.620,0.580,0.500,1.000],roughness:0.78,metallic:0.04,shading:"smooth"},{key:"deck_n",parent:"liner",mesh:m_dn,semantic_id:"made:PoolDeck#deck_n",color:[0.520,0.340,0.180,1.000],roughness:0.68,metallic:0.04,shading:"smooth"},{key:"deck_p",parent:"liner",mesh:m_dp,semantic_id:"made:PoolDeck#deck_p",color:[0.520,0.340,0.180,1.000],roughness:0.68,metallic:0.04,shading:"smooth"},{key:"deck_w",parent:"liner",mesh:m_dw,semantic_id:"made:PoolDeck#deck_w",color:[0.520,0.340,0.180,1.000],roughness:0.68,metallic:0.04,shading:"smooth"},{key:"rock",parent:"liner",mesh:m_rk,semantic_id:"made:PoolRock#rock",color:[0.620,0.580,0.500,1.000],roughness:0.7,metallic:0.06,shading:"smooth"}]});
+
+let frame_mesh = capability.invoke("hypermedia.manifold.simplify", {
+    mesh: assembly.mesh, mode: "decimate", target_triangles: 4800, max_error: 0.0104
+});
+let unwrapped = capability.invoke("hypermedia.surface.unwrap_slim", { mesh: frame_mesh, iterations: 6 });
+let mikkt = capability.invoke("hypermedia.surface.compute_mikktspace", { mesh: frame_mesh, uvs: unwrapped.uvs });
+let surface_maps = capability.invoke("hypermedia.surface.synthesize_maps", {
+    side: 512, seed: 33202, tint: [0.2800,0.4200,0.4800], contrast: 0.24, relief: 0.005,
+    bands: [18, 4], band_strength: 0.28, roughness: 0.45, metallic: 0.06
+});
+let surface_pbr_set = capability.invoke("hypermedia.surface.pack_pbr_set", {
+    colour: surface_maps.colour, normal: surface_maps.normal, orm: surface_maps.orm
+});
+let bsdf = capability.invoke("hypermedia.surface.compile_bsdf_graph", {
+    closure: "principled_v2", base_color: [0.2800,0.4200,0.4800],
+    roughness: 0.45, metallic: 0.06, ior: 1.5, coat_weight: 0.0, thin_film_nm: 0.0
+});
+let pbr_base = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
+    mesh: frame_mesh, source_10d: unwrapped.container_10d, tangents: mikkt.tangents, bsdf_graph: bsdf.bsdf_json,
+    colour_map: surface_pbr_set.colour, normal_map: surface_pbr_set.normal, orm_map: surface_pbr_set.orm,
+    albedo: surface_maps.colour, entity_iri: "https://qualia.poiesis.org/entities/natural-pool", topology: true, spatial_index: true
+});
+
+let skl2 = capability.invoke("hypermedia.kinetics.compile_skl2_rig", {
+    source: pbr_base,
+    joints: [
+        { iri: "https://qualia.poiesis.org/entities/natural-pool#joint_structural_datum", swing_twist_rad: [0.05, 0.05, -0.05, 0.05], solver_regime: 0, bone_length_m: 0.455, segment_mass_kg: 5100.0, epistemic_tier: 1, confidence_q8: 250 },
+        { iri: "https://qualia.poiesis.org/entities/natural-pool#joint_primary_mechanism", parent: 0, swing_twist_rad: [0.65, 0.65, -1.57, 1.57], solver_regime: 1, bone_length_m: 0.948, segment_mass_kg: 2125.0, epistemic_tier: 1, confidence_q8: 245 },
+        { iri: "https://qualia.poiesis.org/entities/natural-pool#joint_service_port_or_socket", parent: 0, swing_twist_rad: [0.25, 0.25, -0.52, 0.52], solver_regime: 1, bone_length_m: 1.3, segment_mass_kg: 1275.0, epistemic_tier: 1, confidence_q8: 245 }
+    ]
+});
+let rig_binds = [
+    { iri: "https://qualia.poiesis.org/entities/natural-pool#joint_structural_datum", world_position_m: [0.0, 0.0, 0.0], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://qualia.poiesis.org/entities/natural-pool#joint_primary_mechanism", world_position_m: [0.0, 0.715, 1.144], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://qualia.poiesis.org/entities/natural-pool#joint_service_port_or_socket", world_position_m: [0.695, 0.39, 0.0], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] }
+];
+let base_skin = capability.invoke("hypermedia.kinetics.bind_skin_and_morphs", {
+    source: skl2.container_10d, rig: skl2.rig, binds: rig_binds, method: "envelope",
+    falloff_m: 7.02, actor_group_iri: "https://qualia.poiesis.org/entities/natural-pool#joint_structural_datum", context_iri: "https://qualia.poiesis.org/entities/natural-pool"
+});
+let skinned = capability.invoke("hypermedia.kinetics.bind_skin_and_morphs", {
+    source: skl2.container_10d, rig: skl2.rig, binds: rig_binds, method: "envelope",
+    falloff_m: 7.02, actor_group_iri: "https://qualia.poiesis.org/entities/natural-pool#joint_structural_datum", context_iri: "https://qualia.poiesis.org/entities/natural-pool",
+    morph_targets: [
+        {
+            iri: "https://qualia.poiesis.org/entities/natural-pool#morph_operational_deployment",
+            deltas: [{ vertex: 0, position_m: [0.0, 0.026, 0.08] }, { vertex: 1, position_m: [0.0, 0.0195, 0.0] }]
+        },
+        {
+            iri: "https://qualia.poiesis.org/entities/natural-pool#morph_thermal_and_service_load",
+            deltas: [{ vertex: 2, position_m: [0.0, -0.0065, 0.0] }]
+        }
+    ]
+});
+let pheno_compact = capability.invoke("hypermedia.kinetics.step_cartoon_kinetics", {
+    source: base_skin.mesh, steps: 3, step_s: 0.015, mass_kg: 7820.0, rest_height_m: 1.3,
+    pivot_m: [0.0, 0.0, 0.0], initial_spring_displacement_m: -0.0195, initial_spring_velocity_m_s: 0.0
+});
+let pheno_heavy = capability.invoke("hypermedia.kinetics.step_cartoon_kinetics", {
+    source: base_skin.mesh, steps: 3, step_s: 0.015, mass_kg: 9180.0, rest_height_m: 1.3,
+    pivot_m: [0.0, 0.0, 0.0], initial_spring_displacement_m: 0.0156, initial_spring_velocity_m_s: 0.0
+});
+let eont_10d = capability.invoke("qualia.manifold.compile_ssm1_and_eont_affordances", {
+    source: skl2.container_10d,
+    taxon_iri: "https://qualia.poiesis.org/entities/natural-pool",
+    envelope: {
+        length_m: [0.01, 26.0],
+        width_m: [0.01, 20.0],
+        height_m: [0.01, 20.0],
+        mass_kg: [0.05, 42500.0]
+    },
+    frame_mass_kg: 8500.0,
+    phenotypes: [
+        { mesh: base_skin.mesh, mass_kg: 8500.0 },
+        { mesh: pheno_compact.mesh, mass_kg: 7820.0 },
+        { mesh: pheno_heavy.mesh, mass_kg: 9180.0 }
+    ],
+    mode_count: 2,
+    affordances: [
+        { action_iri: "https://qualia.poiesis.org/entities/natural-pool#act_skimmer_weir_flow", anchor_joint_iri: "https://qualia.poiesis.org/entities/natural-pool#joint_primary_mechanism", capability_iri: "https://qualia.poiesis.org/ontology#MechanismActuation", topic_iri: "https://qualia.poiesis.org/topic/skimmer_weir_flow", category: "physical" },
+        { action_iri: "https://qualia.poiesis.org/entities/natural-pool#act_regeneration_upflow", anchor_joint_iri: "https://qualia.poiesis.org/entities/natural-pool#joint_structural_datum", capability_iri: "https://qualia.poiesis.org/ontology#StewardInspection", topic_iri: "https://qualia.poiesis.org/topic/regeneration_upflow", category: "sensing" },
+        { action_iri: "https://qualia.poiesis.org/entities/natural-pool#act_bind_planting_socket", anchor_joint_iri: "https://qualia.poiesis.org/entities/natural-pool#joint_service_port_or_socket", capability_iri: "https://qualia.poiesis.org/ontology#PlantingSocketBind", topic_iri: "https://qualia.poiesis.org/topic/regeneration_gravel_shelf_planting_zone", category: "physical" }
+    ],
+    developmental_keyframes: [
+        { age_days: 0.0, stage: 1, crown_scale: 1.0, trunk_scale: 1.0, lai_multiplier: 1.0 },
+        { age_days: 3650.0, stage: 2, crown_scale: 1.0, trunk_scale: 1.0, lai_multiplier: 0.98 },
+        { age_days: 10950.0, stage: 3, crown_scale: 1.0, trunk_scale: 1.0, lai_multiplier: 0.95 }
+    ]
+});
+let gtop_res = capability.invoke("qualia.topology.harbour_gtop_geometry_graphs", {
+    source: base_skin.mesh,
+    geometry_iri: "https://qualia.poiesis.org/entities/natural-pool#gtop",
+    metric_regime: "Euclidean",
+    graphs: [
+        {
+            graph_iri: "https://qualia.poiesis.org/entities/natural-pool#spatial_ports_clearances_and_sockets",
+            role: "SemanticOverlay",
+            morphology: "DirectedMultigraph",
+            anchors: [
+                { domain: "Vertex", cell_index: 0 },
+                { domain: "Vertex", cell_index: 1 },
+                { domain: "Vertex", cell_index: 2 }
+            ],
+            edges: []
+        }
+    ]
+});
+
+let xpbd_state = capability.invoke("hypermedia.kinetics.step_island_xpbd", {
+    bodies: [
+        { id: "foundation_datum", position: [0.0, 0.0, 0.0], velocity: [0.0, 0.0, 0.0], radius: 0.4, inv_mass: 0.0 },
+        { id: "primary_mechanism", position: [0.0, 0.65, 0.0], velocity: [0.01, 0.0, 0.0], radius: 0.35, inv_mass: 0.0 }
+    ],
+    area_override: { bounds_min: [-25.0, -2.0, -25.0], bounds_max: [25.0, 25.0, 25.0], gravity: [0.0, -9.81, 0.0], linear_damping: 0.22, wind: [0.5, 0.0, 0.2] },
+    dt: 0.015625, steps: 6, substeps: 4, ground_y: 0.0
+});
+let nla_eval = capability.invoke("hypermedia.kinetics.evaluate_nla_channelbag", {
+    strips: [
+        { name: "skimmer_weir_flow", start_time: 0.0, end_time: 1.2, weight: 1.0, blend_mode: "replace", start_val: [0.0, 0.0, 0.0], end_val: [0.0, 0.12, 0.0], transition: "sine" },
+        { name: "regeneration_upflow", start_time: 0.3, end_time: 1.5, weight: 0.8, blend_mode: "add", start_val: [0.0, 0.0, 0.0], end_val: [0.05, 0.0, 0.0], transition: "cubic" }
+    ],
+    eval_time: 0.6
+});
+let ik_chain = capability.invoke("hypermedia.kinetics.solve_two_bone_ik", {
+    root: [0.0, 0.1, 0.0], target: [0.25, 0.55, 0.25], pole: [0.0, 1.0, 0.0], upper_length: 0.45, lower_length: 0.42
+});
+let motor_fti = capability.invoke("hypermedia.kinetics.interpolate_motor_fti", {
+    prev_position: [0.0, 0.0, 0.0], prev_rotation: [0.0, 0.0, 0.0, 1.0],
+    curr_position: [0.01, 0.0, 0.02], curr_rotation: [0.0, 0.0436, 0.0, 0.9990], alpha: 0.5, teleport: false
+});
+
+let lod1_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 1800, max_error: 0.0260 });
+let lod2_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 650, max_error: 0.0624 });
+let lod1_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", { mesh: lod1_mesh, albedo: surface_maps.colour, entity_iri: "https://qualia.poiesis.org/entities/natural-pool#lod1", topology: true, spatial_index: true });
+let lod2_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", { mesh: lod2_mesh, albedo: surface_maps.colour, entity_iri: "https://qualia.poiesis.org/entities/natural-pool#lod2", topology: true, spatial_index: true });
+
+let material_m64 = capability.invoke("hypermedia.geodesy.compile_m64", {
+    origin_lat_lon: [-35.326, 148.950], base_elevation_m: 535.0, grid_side: 16, record_mode: "strata",
+    strokes: [
+        { op: "raise", x: 8.0, y: 8.0, radius: 5.5, strength: 0.18, falloff: "gaussian" },
+        { op: "smooth", x: 8.0, y: 8.0, radius: 7.0, strength: 0.32, falloff: "gaussian" }
+    ]
+});
+let field_emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-2.0, -0.5, -2.0], voxel_size: 1.0, grid_dims: [4, 4, 4], epoch_s: 1732060800.0,
+    sources: [{ position: [0.0, 1.2, 0.0], e_amplitude: [8.0, 7.5, 6.0], wavelength_nm: 555.0, phase: 0.0, stokes: [0.15, 0.05, 0.0] }],
+    dipoles: [{ position: [0.0, 0.6, 0.0], dipole_moment: [0.02, 0.03, 0.01], carrier_hz: 2400000000.0, potential_v: 24.0, label: "telemetry_and_power_bus" }],
+    constitutive: { epsilon_r: 5.8, mu_r: 1.0, conductivity_s_per_m: 0.038, model: "made_world_engineered_assembly", label: "natural-pool EMF" }
+});
+let spectral_slice = capability.invoke("hypermedia.electromagnetics.render_spectral_slice", { emf: field_emf, axis: "z", slice_index: 2, width: 256, height: 256, exposure: 1.4 });
+let spectral_slice_png = capability.invoke("hypermedia.radiance.encode_rgba_png", { image: spectral_slice });
+
+let mut asset = { files: [
+    { key: "natural-pool.10d", resource: eont_10d.container_10d },
+    { key: "natural-pool-pbr.10d", resource: eont_10d.container_10d },
+    { key: "lods/lod0.10d", resource: skinned.container_10d },
+    { key: "lods/lod1.10d", resource: lod1_10d },
+    { key: "lods/lod2.10d", resource: lod2_10d },
+    { key: "natural-pool-gtop.q42", resource: gtop_res.gtop },
+    { key: "natural-pool-material.m64", resource: material_m64 },
+    { key: "natural-pool-field.emf", resource: field_emf },
+    { key: "surface-albedo.png", resource: surface_pbr_set.colour },
+    { key: "surface-normal.png", resource: surface_pbr_set.normal },
+    { key: "surface-orm.png", resource: surface_pbr_set.orm },
+    { key: "spectral-slice.png", resource: spectral_slice_png },
+    { key: "turnaround.png", resource: assembly.turntable_png },
+    { key: "blueprint.svg", resource: assembly.blueprint_svg }
+] };
