@@ -61,7 +61,7 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 54336,
-    "path": "\\\\?\\C:\\github\\poiesis\\natural-pool\\dist\\natural-pool.10d",
+    "path": "\\/?/<workspace>/poiesis\\natural-pool/dist\\natural-pool.10d",
     "sha256": "42565f919a230890b4801345bf6738eefb77c9d2a1218c47dae0788017fa5ab5"
   },
   "textures": {
